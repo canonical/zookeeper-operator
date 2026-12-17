@@ -290,10 +290,17 @@ class ZooKeeperCharm(TypedCharmBase[CharmConfig]):
             event.defer()
             return
 
-        # not needed during application init
-        # only needed for scenarios where the LXD goes down (e.g PC shutdown)
-        if not self.workload.alive:
-            self.on[f"{self.restart.name}"].acquire_lock.emit()
+        # wait for server init, then restart once with a refreshed /etc/hosts
+        if not self.state.unit_server.started:
+            event.defer()
+            return
+
+        # /etc/hosts may be regenerated on reboot (e.g cloud-init `manage_etc_hosts`), resolving the fqdn to loopback
+        self.state.unit_server.update(self.quorum_manager.get_hostname_mapping())
+        self.config_manager.set_etc_hosts()
+
+        # restart even if alive, as the server binds its election port from the stale /etc/hosts on boot
+        self.on[f"{self.restart.name}"].acquire_lock.emit()
 
     def _restart(self, event: EventBase) -> None:
         """Handler for emitted restart events."""
