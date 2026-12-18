@@ -18,6 +18,8 @@ concurrency:
 
 jobs:
   documentation-checks:
+    # FIXME: re-enable once the moved Juju documentation links are updated
+    if: false
     uses: canonical/documentation-workflows/.github/workflows/documentation-checks.yaml@main
     with:
       working-directory: "docs"
