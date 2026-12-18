@@ -332,7 +332,7 @@ def test_relation_changed_restarts(ctx: Context, base_state: State) -> None:
 def test_start_refreshes_etc_hosts_and_restarts_if_alive(ctx: Context, base_state: State) -> None:
     # Given
     cluster_peer = PeerRelation(
-        PEER, PEER, local_app_data={}, local_unit_data={"state": "started"}
+        PEER, PEER, local_app_data={"0": "added"}, local_unit_data={"state": "started"}
     )
     restart_peer = PeerRelation("restart", "rolling_op")
     state_in = dataclasses.replace(base_state, relations=[cluster_peer, restart_peer])
@@ -362,6 +362,25 @@ def test_start_refreshes_etc_hosts_and_restarts_if_alive(ctx: Context, base_stat
 def test_start_defers_if_not_started(ctx: Context, base_state: State) -> None:
     # Given
     cluster_peer = PeerRelation(PEER, PEER, local_app_data={})
+    restart_peer = PeerRelation("restart", "rolling_op")
+    state_in = dataclasses.replace(base_state, relations=[cluster_peer, restart_peer])
+
+    # When
+    with patch(
+        "charms.rolling_ops.v0.rollingops.RollingOpsManager._on_acquire_lock", autospec=True
+    ) as patched_restart:
+        state_out = ctx.run(ctx.on.start(), state_in)
+
+    # Then
+    patched_restart.assert_not_called()
+    assert [event.name for event in state_out.deferred] == ["start"]
+
+
+def test_start_defers_if_started_but_not_added(ctx: Context, base_state: State) -> None:
+    # Given
+    cluster_peer = PeerRelation(
+        PEER, PEER, local_app_data={"1": "added"}, local_unit_data={"state": "started"}
+    )
     restart_peer = PeerRelation("restart", "rolling_op")
     state_in = dataclasses.replace(base_state, relations=[cluster_peer, restart_peer])
 

@@ -290,8 +290,11 @@ class ZooKeeperCharm(TypedCharmBase[CharmConfig]):
             event.defer()
             return
 
-        # wait for server init, then restart once with a refreshed /etc/hosts
-        if not self.state.unit_server.started:
+        # wait until the leader has added this unit to the quorum, then restart with a refreshed /etc/hosts
+        if (
+            not self.state.unit_server.started
+            or self.state.unit_server.unit_id not in self.state.cluster.added_unit_ids
+        ):
             event.defer()
             return
 
