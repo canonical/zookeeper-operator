@@ -46,19 +46,18 @@ async def test_simple_scale_down(ops_test: OpsTest):
 async def test_complex_scale_down(ops_test: OpsTest):
     hosts = helpers.get_hosts(ops_test)
 
-    units = ops_test.model.applications[helpers.APP_NAME].units
-    units_to_destroy = {helpers.get_leader_name(ops_test, hosts)}
+    quorum_leader_name = helpers.get_leader_name(ops_test, hosts)
+    charm_leader_name = None
+    other_unit_name = None
 
-    for unit in units:
+    for unit in ops_test.model.applications[helpers.APP_NAME].units:
         if await unit.is_leader_from_status():
-            units_to_destroy.add(unit.name)
+            charm_leader_name = unit.name
 
-    # the quorum leader can also be the charm leader, so top up to 3 distinct units from the newest
-    for unit in sorted(units, key=lambda unit: int(unit.name.split("/")[1]), reverse=True):
-        if len(units_to_destroy) == 3:
-            break
+        if unit.name not in [charm_leader_name, quorum_leader_name]:
+            other_unit_name = unit.name
 
-        units_to_destroy.add(unit.name)
-
-    await ops_test.model.applications[helpers.APP_NAME].destroy_units(*units_to_destroy)
+    await ops_test.model.applications[helpers.APP_NAME].destroy_units(
+        quorum_leader_name, charm_leader_name, other_unit_name
+    )
     await helpers.wait_idle(ops_test, units=3)
