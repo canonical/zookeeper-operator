@@ -53,8 +53,8 @@ async def test_complex_scale_down(ops_test: OpsTest):
         if await unit.is_leader_from_status():
             units_to_destroy.add(unit.name)
 
-    # the quorum leader can also be the charm leader, so top up to 3 distinct units
-    for unit in units:
+    # the quorum leader can also be the charm leader, so top up to 3 distinct units from the newest
+    for unit in sorted(units, key=lambda unit: int(unit.name.split("/")[1]), reverse=True):
         if len(units_to_destroy) == 3:
             break
 
