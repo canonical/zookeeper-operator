@@ -316,7 +316,7 @@ def sign_manual_certs(ops_test: OpsTest, manual_app: str = "manual-tls-certifica
 
             try:
                 sign_cmd = f"openssl x509 -req -in {csr_file} -CAkey tests/integration/data/inter.key -CA tests/integration/data/inter.crt -days 100 -CAcreateserial -out {cert_file} -copy_extensions copyall --passin pass:password"
-                provide_cmd = f'JUJU_MODEL={ops_test.model_full_name} juju run {manual_app}/0 provide-certificate ca-certificate="$(base64 -w0 tests/integration/data/inter.crt)" ca-chain="$(base64 -w0 tests/integration/data/chain)" certificate="$(base64 -w0 {cert_file})" certificate-signing-request="$(base64 -w0 {csr_file})"'
+                provide_cmd = f'JUJU_MODEL={ops_test.model_full_name} juju run {manual_app}/0 provide-certificate ca-certificate="$(base64 -w0 tests/integration/data/inter.crt)" ca-chain="$(base64 -w0 tests/integration/data/root.crt)" certificate="$(base64 -w0 {cert_file})" certificate-signing-request="$(base64 -w0 {csr_file})"'
 
                 check_output(sign_cmd, stderr=PIPE, universal_newlines=True, shell=True)
                 check_output(provide_cmd, stderr=PIPE, universal_newlines=True, shell=True)

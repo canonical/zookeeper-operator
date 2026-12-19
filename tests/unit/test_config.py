@@ -84,7 +84,10 @@ def test_etc_hosts_entries_empty_if_unit_not_yet_set(ctx: Context, base_state: S
             "state": "started",
         },
     )
-    state_in = dataclasses.replace(base_state, relations=[cluster_peer], planned_units=2)
+    restart_peer = PeerRelation("restart", "rolling_op")
+    state_in = dataclasses.replace(
+        base_state, relations=[cluster_peer, restart_peer], planned_units=2
+    )
 
     # With
     with ctx(ctx.on.start(), state_in) as manager:
@@ -97,7 +100,9 @@ def test_etc_hosts_entries_empty_if_unit_not_yet_set(ctx: Context, base_state: S
         cluster_peer,
         peers_data={1: {"ip": "sam", "hostname": "frodo", "state": "started", "fqdn": "merry"}},
     )
-    state_in = dataclasses.replace(base_state, relations=[cluster_peer], planned_units=2)
+    state_in = dataclasses.replace(
+        base_state, relations=[cluster_peer, restart_peer], planned_units=2
+    )
 
     # With
     with ctx(ctx.on.start(), state_in) as manager:

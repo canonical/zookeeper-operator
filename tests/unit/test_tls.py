@@ -71,7 +71,10 @@ def test_all_units_unified_fails(ctx: Context, base_state: State) -> None:
     cluster_peer = PeerRelation(
         PEER, PEER, local_unit_data={"unified": "true", "state": "started"}, peers_data={}
     )
-    state_in = dataclasses.replace(base_state, relations=[cluster_peer], planned_units=3)
+    restart_peer = PeerRelation("restart", "rolling_op")
+    state_in = dataclasses.replace(
+        base_state, relations=[cluster_peer, restart_peer], planned_units=3
+    )
 
     # When
     with ctx(ctx.on.start(), state_in) as manager:

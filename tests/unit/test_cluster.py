@@ -403,7 +403,10 @@ def test_all_units_unified_fails(ctx: Context, base_state: State) -> None:
         local_unit_data={"state": "started"},
         peers_data={1: {"unified": "true", "state": "started"}},
     )
-    state_in = dataclasses.replace(base_state, relations=[cluster_peer], planned_units=2)
+    restart_peer = PeerRelation("restart", "rolling_op")
+    state_in = dataclasses.replace(
+        base_state, relations=[cluster_peer, restart_peer], planned_units=2
+    )
 
     # When
     with ctx(ctx.on.start(), state_in) as manager:
@@ -422,7 +425,10 @@ def test_all_units_unified_succeeds(ctx: Context, base_state: State) -> None:
         local_unit_data={"unified": "true", "state": "started"},
         peers_data={1: {"unified": "true", "state": "started"}},
     )
-    state_in = dataclasses.replace(base_state, relations=[cluster_peer], planned_units=2)
+    restart_peer = PeerRelation("restart", "rolling_op")
+    state_in = dataclasses.replace(
+        base_state, relations=[cluster_peer, restart_peer], planned_units=2
+    )
 
     # When
     with ctx(ctx.on.start(), state_in) as manager:
