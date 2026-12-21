@@ -245,7 +245,11 @@ def network_throttle(machine_name: str) -> None:
     limit_set_command = f"lxc config device set {machine_name} eth0 limits.ingress=1kbit"
     subprocess.check_call(limit_set_command.split())
     limit_set_command = f"lxc config device set {machine_name} eth0 limits.priority=10"
-    subprocess.check_call(limit_set_command.split())
+    try:
+        subprocess.check_call(limit_set_command.split())
+    except subprocess.CalledProcessError:
+        # some lxd hosts can't apply netprio nftables rules, egress and ingress limits still cut traffic
+        logger.warning(f"Failed to set limits.priority on {machine_name}, continuing without it")
 
 
 def network_release(machine_name: str) -> None:
@@ -255,7 +259,10 @@ def network_release(machine_name: str) -> None:
         machine_name: lxc container hostname
     """
     limit_set_command = f"lxc config device set {machine_name} eth0 limits.priority="
-    subprocess.check_call(limit_set_command.split())
+    try:
+        subprocess.check_call(limit_set_command.split())
+    except subprocess.CalledProcessError:
+        logger.warning(f"Failed to unset limits.priority on {machine_name}, continuing without it")
     restore_unit_network(machine_name=machine_name)
 
 

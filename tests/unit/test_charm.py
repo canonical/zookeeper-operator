@@ -329,6 +329,72 @@ def test_relation_changed_restarts(ctx: Context, base_state: State) -> None:
     patched_restart.assert_called_once()
 
 
+def test_start_refreshes_etc_hosts_and_restarts_if_alive(ctx: Context, base_state: State) -> None:
+    # Given
+    cluster_peer = PeerRelation(
+        PEER, PEER, local_app_data={"0": "added"}, local_unit_data={"state": "started"}
+    )
+    restart_peer = PeerRelation("restart", "rolling_op")
+    state_in = dataclasses.replace(base_state, relations=[cluster_peer, restart_peer])
+
+    # When
+    with (
+        patch(
+            "charms.rolling_ops.v0.rollingops.RollingOpsManager._on_acquire_lock", autospec=True
+        ) as patched_restart,
+        patch("managers.config.ConfigManager.set_etc_hosts") as patched_etc_hosts,
+        patch(
+            "managers.quorum.QuorumManager.get_hostname_mapping",
+            return_value={"ip": "lothlorien"},
+        ),
+        ctx(ctx.on.start(), state_in) as manager,
+    ):
+        manager.run()
+        charm = cast(ZooKeeperCharm, manager.charm)
+
+        # Then
+        assert charm.state.unit_server.ip == "lothlorien"
+
+    patched_etc_hosts.assert_called_once()
+    patched_restart.assert_called_once()
+
+
+def test_start_defers_if_not_started(ctx: Context, base_state: State) -> None:
+    # Given
+    cluster_peer = PeerRelation(PEER, PEER, local_app_data={})
+    restart_peer = PeerRelation("restart", "rolling_op")
+    state_in = dataclasses.replace(base_state, relations=[cluster_peer, restart_peer])
+
+    # When
+    with patch(
+        "charms.rolling_ops.v0.rollingops.RollingOpsManager._on_acquire_lock", autospec=True
+    ) as patched_restart:
+        state_out = ctx.run(ctx.on.start(), state_in)
+
+    # Then
+    patched_restart.assert_not_called()
+    assert [event.name for event in state_out.deferred] == ["start"]
+
+
+def test_start_defers_if_started_but_not_added(ctx: Context, base_state: State) -> None:
+    # Given
+    cluster_peer = PeerRelation(
+        PEER, PEER, local_app_data={"1": "added"}, local_unit_data={"state": "started"}
+    )
+    restart_peer = PeerRelation("restart", "rolling_op")
+    state_in = dataclasses.replace(base_state, relations=[cluster_peer, restart_peer])
+
+    # When
+    with patch(
+        "charms.rolling_ops.v0.rollingops.RollingOpsManager._on_acquire_lock", autospec=True
+    ) as patched_restart:
+        state_out = ctx.run(ctx.on.start(), state_in)
+
+    # Then
+    patched_restart.assert_not_called()
+    assert [event.name for event in state_out.deferred] == ["start"]
+
+
 def test_relation_changed_defers_switching_encryption_single_unit(
     ctx: Context, base_state: State
 ) -> None:

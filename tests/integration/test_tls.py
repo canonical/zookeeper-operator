@@ -38,11 +38,11 @@ async def test_deploy_ssl_quorum(ops_test: OpsTest, zk_charm):
         ops_test.model.deploy(
             TLS_NAME,
             application_name=TLS_NAME,
-            channel="edge",
+            channel="1/stable",
             num_units=1,
             config=TLS_CONFIG,
-            # FIXME (certs): Unpin the revision once the charm is fixed
-            revision=163,
+            # FIXME (certs): unpin once the test suite can deploy 26.04-based revisions
+            revision=264,
         ),
     )
     await ops_test.model.add_relation(APP_NAME, TLS_NAME)
@@ -86,7 +86,7 @@ async def test_dns_certificate(ops_test: OpsTest):
     )
 
     await ops_test.model.deploy(
-        TLS_NAME, channel="edge", config=TLS_CONFIG, series="jammy", revision=163
+        TLS_NAME, channel="1/stable", config=TLS_CONFIG, series="jammy", revision=264
     )
 
     async with ops_test.fast_forward(fast_interval="60s"):
@@ -137,7 +137,8 @@ async def test_dns_certificate(ops_test: OpsTest):
 
 @pytest.mark.abort_on_fail
 async def test_manual_tls_chain(ops_test: OpsTest):
-    await ops_test.model.deploy(MANUAL_TLS_NAME)
+    # no 22.04 revisions are published on `1/stable`
+    await ops_test.model.deploy(MANUAL_TLS_NAME, channel="1/stable", series="noble")
 
     await asyncio.gather(
         ops_test.model.add_relation(APP_NAME, MANUAL_TLS_NAME),
@@ -181,10 +182,10 @@ async def test_add_tls_provider_succeeds_after_removal(ops_test: OpsTest):
         ops_test.model.deploy(
             TLS_NAME,
             application_name=TLS_NAME,
-            channel="edge",
+            channel="1/stable",
             num_units=1,
             config={"ca-common-name": "zookeeper"},
-            revision=163,
+            revision=264,
         ),
     )
 
