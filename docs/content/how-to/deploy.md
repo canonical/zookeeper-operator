@@ -3,6 +3,7 @@
 ```{note}
 For Kubernetes cloud environment (e.g., AKS, EKS), see the Apache ZooKeeper K8s charm documentation instead.
 ```
+
 <!-- TODO add a link to the K8s charm. -->
 
 Ensure you have a Juju environment set up and running, including:
@@ -11,11 +12,11 @@ Ensure you have a Juju environment set up and running, including:
 * Juju controller
 * Juju client
 
-For guidance on how to set up Juju environment, see [Juju tutorial](https://canonical-juju.readthedocs-hosted.com/en/latest/user/tutorial/) or a shorter [Give it a try](https://github.com/juju/juju?tab=readme-ov-file#give-it-a-try) section of the README file.
+For guidance on how to set up Juju environment, see [Juju tutorial](https://canonical.com/juju/docs/juju-cli/3.6/tutorial/) or a shorter [Give it a try](https://github.com/juju/juju?tab=readme-ov-file#give-it-a-try) section of the README file.
 
 ## Set up a model
 
-To deploy a charm you need to use a [Juju model](https://canonical-juju.readthedocs-hosted.com/en/latest/user/reference/model/).
+To deploy a charm you need to use a [Juju model](https://canonical.com/juju/docs/juju-cli/3.6/reference/model/).
 Create a new or use an existing Juju model on a Juju controller.
 
 ### Create a new model
@@ -54,7 +55,7 @@ Where <units> is the number of units to deploy (recommended values are `3` or `5
 See also: [High availability](../explanation/ha.md) and quorum explanation.
 ```
 
-Check the [status](https://canonical-juju.readthedocs-hosted.com/en/latest/user/reference/status/) of the deployment:
+Check the [status](https://canonical.com/juju/docs/juju-cli/3.6/reference/status/) of the deployment:
 
 ```
 juju status
@@ -77,12 +78,12 @@ juju config zookeeper <key>=<value>
 ````  
 
 ```{note}
-See also: `juju config` command [reference](https://canonical-juju.readthedocs-hosted.com/en/latest/user/reference/juju-cli/list-of-juju-cli-commands/config/).
+See also: `juju config` command [reference](https://canonical.com/juju/docs/juju-cli/3.6/reference/juju-cli/list-of-juju-cli-commands/config/).
 ```
 
 ## Integrate with other charms
 
-To utilise Apache ZooKeeper charm, use the `juju integrate` command (see [reference](https://canonical-juju.readthedocs-hosted.com/en/latest/user/reference/juju-cli/list-of-juju-cli-commands/integrate/)) to relate/integrate it with other charms. For example, to deploy Apache Kafka charm and integrate with it:
+To utilise Apache ZooKeeper charm, use the `juju integrate` command (see [reference](https://canonical.com/juju/docs/juju-cli/3.6/reference/juju-cli/list-of-juju-cli-commands/integrate/)) to relate/integrate it with other charms. For example, to deploy Apache Kafka charm and integrate with it:
 
 ```
 juju deploy kafka --channel 3/stable -n <kafka-units> --trust

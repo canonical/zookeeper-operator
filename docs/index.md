@@ -1,13 +1,13 @@
 # Apache ZooKeeper charm
 
-Apache ZooKeeper charm is a [Juju charm](https://canonical-juju.readthedocs-hosted.com/en/latest/user/reference/charm/) that provides automated operations management for Apache ZooKeeper clusters, facilitating highly reliable distributed coordination.
+Apache ZooKeeper charm is a [Juju charm](https://canonical.com/juju/docs/juju-cli/3.6/reference/charm/) that provides automated operations management for Apache ZooKeeper clusters, facilitating highly reliable distributed coordination.
 
 Apache ZooKeeper is a free, open-source software project by the Apache Software Foundation. It is a distributed coordination service widely used for managing configuration information, naming, synchronisation, and group services in distributed systems. Find out more at the [Apache ZooKeeper project page](https://zookeeper.apache.org/).
 
 The charm automates the deployment, scaling, and maintenance of Apache ZooKeeper clusters. It manages leader election, configuration, and synchronisation while handling security features like authentication and access control. The operator enables seamless horizontal scaling, service discovery, and automated recovery, reducing manual intervention. It utilises [Juju](https://juju.is/) for simplified life cycle management across cloud, VM, and bare-metal environments.
 
 ```{note}
-This is a [machine](https://canonical-juju.readthedocs-hosted.com/en/latest/user/reference/machine/) charm. 
+This is a [machine](https://canonical.com/juju/docs/juju-cli/3.6/reference/machine/) charm. 
 For deploying on Kubernetes, see [Apache ZooKeeper K8s charm](https://canonical-zookeeper-k8s.readthedocs-hosted.com/).
 ```
 
@@ -17,8 +17,8 @@ The charm is useful for DevOps teams, platform engineers, and organisations runn
 
 | | |
 |--|--|
-|  [Tutorial](content/tutorial/index.md) </br>  Get started - a hands-on introduction to Apache ZooKeeper charm for new users </br> |  [How-to guides](content/how-to/index.md) </br> Step-by-step guides covering key operations and common tasks |
-|  [Explanation](content/explanation/index.md) </br> Concepts - discussion and clarification of key topics, architecture | [Reference](content/reference/index.md) </br> Technical information and reference materials | 
+|  [Tutorial](content/tutorial/index.md) <br>  Get started - a hands-on introduction to Apache ZooKeeper charm for new users <br> |  [How-to guides](content/how-to/index.md) <br> Step-by-step guides covering key operations and common tasks |
+|  [Explanation](content/explanation/index.md) <br> Concepts - discussion and clarification of key topics, architecture | [Reference](content/reference/index.md) <br> Technical information and reference materials | 
 
 ## Project and community
 

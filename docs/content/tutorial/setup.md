@@ -18,7 +18,7 @@ multipass launch --cpus 4 --memory 8G --disk 50G --name zk-vm charm-dev
 ```
 
 ```{note}
-See also: `multipass launch` command [reference](https://multipass.run/docs/launch-command).
+See also: `multipass launch` command [reference](https://canonical.com/multipass/docs/stable/reference/command-line-interface/launch/).
 ```
 
 Wait for the VM to start and open its shell:
@@ -34,7 +34,7 @@ For the rest of the tutorial we will work inside this virtual environment.
 The fastest way to deploy an Apache ZooKeeper charm locally is by setting up a local [LXD](https://canonical.com/lxd) cloud.
 LXD is a system container and virtual machine manager—Apache ZooKeeper will run inside one of these containers and be managed by Juju.
 
-While this tutorial covers the basics of LXD, you can [explore more about LXD](https://linuxcontainers.org/lxd/getting-started-cli/). LXD comes pre-installed on Ubuntu 20.04 LTS and later.
+While this tutorial covers the basics of LXD, you can [explore more about LXD](https://canonical.com/lxd/docs/latest/tutorial/first_steps/). LXD comes pre-installed on Ubuntu 20.04 LTS and later.
 Verify that LXD is installed:
 
 ```bash
