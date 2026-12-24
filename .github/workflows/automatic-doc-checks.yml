@@ -21,8 +21,6 @@ concurrency:
 
 jobs:
   checks:
-    # FIXME: re-enable once the moved Juju documentation links are updated
-    if: false
     name: ${{ matrix.check.name }}
     runs-on: ubuntu-latest
     strategy:

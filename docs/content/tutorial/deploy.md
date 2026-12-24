@@ -11,10 +11,10 @@ juju deploy zookeeper -n 5
 ```
 
 ```{note}
-See also: `juju deploy` command [reference](https://canonical-juju.readthedocs-hosted.com/en/latest/user/reference/juju-cli/list-of-juju-cli-commands/deploy/).
+See also: `juju deploy` command [reference](https://canonical.com/juju/docs/juju-cli/3.6/reference/juju-cli/list-of-juju-cli-commands/deploy/).
 ```
 
-This will deploy five [units](https://canonical-juju.readthedocs-hosted.com/en/latest/user/reference/unit) of Apache ZooKeeper charm.
+This will deploy five [units](https://canonical.com/juju/docs/juju-cli/3.6/reference/unit) of Apache ZooKeeper charm.
 
 Check the status of the deployment:
 
@@ -25,7 +25,7 @@ juju status --watch 1s
 Wait until all units have `active` and `idle` status.
 
 ```{note}
-See command reference: [juju status](https://canonical-juju.readthedocs-hosted.com/en/latest/user/reference/juju-cli/list-of-juju-cli-commands/status/)
+See command reference: [juju status](https://canonical.com/juju/docs/juju-cli/3.6/reference/juju-cli/list-of-juju-cli-commands/status/)
 ```
 
 ## Scale the cluster
@@ -41,7 +41,7 @@ juju remove-unit zookeeper/4 zookeeper/3
 ```
 
 ```{note}
-See also: [juju scale-application](https://canonical-juju.readthedocs-hosted.com/en/latest/user/reference/juju-cli/list-of-juju-cli-commands/scale-application/), [juju add-unit](https://canonical-juju.readthedocs-hosted.com/en/latest/user/reference/juju-cli/list-of-juju-cli-commands/add-unit/), [juju remove-unit](https://canonical-juju.readthedocs-hosted.com/en/latest/user/reference/juju-cli/list-of-juju-cli-commands/remove-unit/).
+See also: [juju scale-application](https://canonical.com/juju/docs/juju-cli/3.6/reference/juju-cli/list-of-juju-cli-commands/scale-application/), [juju add-unit](https://canonical.com/juju/docs/juju-cli/3.6/reference/juju-cli/list-of-juju-cli-commands/add-unit/), [juju remove-unit](https://canonical.com/juju/docs/juju-cli/3.6/reference/juju-cli/list-of-juju-cli-commands/remove-unit/).
 ```
 
 ## Configure Apache ZooKeeper

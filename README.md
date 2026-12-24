@@ -57,7 +57,7 @@ juju run-action zookeeper/leader get-super-password --wait
 
 ### Replication
 
-For Apache ZooKeeper cluster horizontal scaling (scale in/out), see examples below or [How to manage units](https://canonical-juju.readthedocs-hosted.com/en/latest/user/howto/manage-units/) guide in Juju documentation.
+For Apache ZooKeeper cluster horizontal scaling (scale in/out), see examples below or [How to manage units](https://canonical.com/juju/docs/juju-cli/3.6/howto/manage-units/) guide in Juju documentation.
 
 #### Scaling out
 
