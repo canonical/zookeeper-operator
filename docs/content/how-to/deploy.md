@@ -3,6 +3,7 @@
 ```{note}
 For Kubernetes cloud environment (e.g., AKS, EKS), see the Apache ZooKeeper K8s charm documentation instead.
 ```
+
 <!-- TODO add a link to the K8s charm. -->
 
 Ensure you have a Juju environment set up and running, including:

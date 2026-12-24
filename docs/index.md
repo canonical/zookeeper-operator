@@ -17,8 +17,8 @@ The charm is useful for DevOps teams, platform engineers, and organisations runn
 
 | | |
 |--|--|
-|  [Tutorial](content/tutorial/index.md) </br>  Get started - a hands-on introduction to Apache ZooKeeper charm for new users </br> |  [How-to guides](content/how-to/index.md) </br> Step-by-step guides covering key operations and common tasks |
-|  [Explanation](content/explanation/index.md) </br> Concepts - discussion and clarification of key topics, architecture | [Reference](content/reference/index.md) </br> Technical information and reference materials | 
+|  [Tutorial](content/tutorial/index.md) <br>  Get started - a hands-on introduction to Apache ZooKeeper charm for new users <br> |  [How-to guides](content/how-to/index.md) <br> Step-by-step guides covering key operations and common tasks |
+|  [Explanation](content/explanation/index.md) <br> Concepts - discussion and clarification of key topics, architecture | [Reference](content/reference/index.md) <br> Technical information and reference materials | 
 
 ## Project and community
 
